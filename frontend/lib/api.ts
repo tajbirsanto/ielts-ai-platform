@@ -192,6 +192,7 @@ class ApiClient {
     formData.append('audio', audioBlob, 'recording.wav');
 
     const token = typeof window !== 'undefined' ? localStorage.getItem('token') : null;
+    const API_URL = getApiUrl();
     const response = await fetch(`${API_URL}/api/speaking/transcribe`, {
       method: 'POST',
       headers: token ? { Authorization: `Bearer ${token}` } : {},
